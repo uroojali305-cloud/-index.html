@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zjArtsy Catering — Event Inquiry</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║         zjArtsy CATERING PORTAL — FULL SYSTEM           ║
+     ║                                                          ║
+     ║  SETUP CHECKLIST (read before deploying):               ║
+     ║                                                          ║
+     ║  1. FORMSPREE (Free email notifications)                ║
+     ║     → Go to https://formspree.io → Create account       ║
+     ║     → New Form → Copy your form ID                      ║
+     ║     → Replace FORMSPREE_ID below with your ID           ║
+     ║                                                          ║
+     ║  2. WHATSAPP BUSINESS NUMBER                            ║
+     ║     → Replace ADMIN_WA_NUMBER with your WhatsApp number ║
+     ║       (include country code, no + or spaces)            ║
+     ║       e.g. Pakistan: 923001234567                       ║
+     ║                                                          ║
+     ║  3. ADMIN EMAIL & PASSWORD                              ║
+     ║     → Replace ADMIN_EMAIL and ADMIN_PASSWORD below      ║
+     ║                                                          ║
+     ║  4. ZAPIER / MAKE WEBHOOK (optional, advanced)          ║
+     ║     → Replace ZAPIER_WEBHOOK_URL with your webhook URL  ║
+     ║     → Zapier: New Zap → Webhook trigger → Connect to    ║
+     ║       Google Calendar, Gmail, WhatsApp Business API      ║
+     ║                                                          ║
+     ║  5. DEPLOY OPTIONS (no server needed):                  ║
+     ║     a) Netlify Drop: netlify.com/drop → drag this file  ║
+     ║     b) GitHub Pages: push to repo, enable Pages         ║
+     ║     c) Vercel: vercel.com → drag-and-drop               ║
+     ║     d) Tiiny.host: tiiny.host → upload for instant link ║
+     ║                                                          ║
+     ║  6. CUSTOM DOMAIN (optional):                           ║
+     ║     → Add your domain in Netlify/Vercel settings        ║
+     ║     → e.g. inquiries.zjartsy.com                        ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+
+<style>
+/* ═══════════ DESIGN TOKENS ═══════════ */
+:root {
+  --iv:#FAF7F2; --iv2:#F0EBE1; --stone:#E2D9C8; --warm:#C8B89A;
+  --br:#A0845C; --br2:#C4A876; --esp:#2C1F14; --esp2:#3D2B1A;
+  --tx:#6B5744; --tx2:#8C7260; --red:#9B3A2A; --grn:#2A7A4B;
+  --wa:#25D366; --wa2:#128C7E;
+  --hot:#C0392B; --warm-c:#E67E22; --cold:#2980B9;
+  --radius:4px; --card-shadow:0 2px 24px rgba(44,31,20,.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--iv);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+
+/* ── HERO ── */
+.hero{background:var(--esp);padding:70px 24px 60px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 80%,rgba(160,132,92,.18),transparent 60%),
+             radial-gradient(ellipse 50% 60% at 80% 20%,rgba(196,168,118,.12),transparent 60%);}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--br2),transparent);}
+.wordmark{display:inline-flex;align-items:center;gap:18px;margin-bottom:28px;}
+.wline{width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--br2));}
+.wline.r{background:linear-gradient(90deg,var(--br2),transparent);}
+.wemblem{width:50px;height:50px;border:1px solid rgba(196,168,118,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;position:relative;}
+.wemblem::before{content:'';position:absolute;inset:5px;border:1px solid rgba(196,168,118,.25);border-radius:50%;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,6vw,4rem);font-weight:300;
+  color:var(--iv);letter-spacing:4px;line-height:1.1;margin-bottom:6px;}
+.hero-title em{font-style:italic;color:var(--br2);}
+.hero-sub{font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--warm);font-weight:300;margin-bottom:22px;}
+.hero-desc{font-size:.93rem;color:var(--warm);font-weight:300;max-width:460px;margin:0 auto;line-height:1.75;opacity:.85;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.15);
+  border:1px solid rgba(37,211,102,.3);border-radius:20px;padding:6px 16px;margin-top:18px;
+  font-size:.72rem;color:#6ee89b;letter-spacing:1px;}
+
+/* ── FORM WRAP ── */
+.form-wrap{max-width:760px;margin:0 auto;padding:52px 24px 100px;}
+.form-intro{text-align:center;margin-bottom:44px;}
+.form-intro h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:var(--esp);margin-bottom:8px;}
+.form-intro p{font-size:.88rem;color:var(--tx2);font-weight:300;}
+.progress-bar-wrap{background:var(--stone);border-radius:2px;height:3px;margin-bottom:36px;overflow:hidden;}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--br),var(--br2));border-radius:2px;
+  width:0%;transition:width .4s ease;}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);padding:38px 40px;
+  margin-bottom:18px;box-shadow:var(--card-shadow);animation:riseIn .55s ease both;opacity:0;transform:translateY(18px);}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.14s}
+.card:nth-child(3){animation-delay:.22s}.card:nth-child(4){animation-delay:.30s}
+.card:nth-child(5){animation-delay:.38s}.card:nth-child(6){animation-delay:.44s}
+@keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+@media(max-width:540px){.card{padding:26px 22px;}}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--stone);}
+.card-num{width:28px;height:28px;border:1px solid var(--br);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--br);flex-shrink:0;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--esp);letter-spacing:.5px;}
+
+/* ── GRID / FIELDS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr;}}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--br);}
+.field input,.field select,.field textarea{
+  background:var(--iv);border:1px solid var(--stone);border-radius:2px;
+  padding:12px 15px;font-family:'Outfit',sans-serif;font-size:.92rem;
+  color:var(--esp);font-weight:300;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;width:100%;}
+.field input::placeholder,.field textarea::placeholder{color:var(--warm);}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--br);background:#fff;box-shadow:0 0 0 3px rgba(160,132,92,.1);}
+.field input.error{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(155,58,42,.1)!important;}
+.field textarea{resize:vertical;min-height:96px;line-height:1.65;}
+.field-hint{font-size:.72rem;color:var(--tx2);font-weight:300;margin-top:3px;}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;}
+.svc{display:flex;align-items:center;gap:11px;background:var(--iv);border:1px solid var(--stone);
+  border-radius:2px;padding:13px 16px;cursor:pointer;transition:all .18s;user-select:none;}
+.svc:hover{border-color:var(--br);background:var(--iv2);}
+.svc input[type="checkbox"]{width:15px;height:15px;accent-color:var(--br);cursor:pointer;flex-shrink:0;}
+.svc.checked{border-color:var(--br);background:rgba(160,132,92,.07);}
+.svc span{font-size:.85rem;font-weight:400;color:var(--esp);}
+
+/* ── BUDGET SLIDER ── */
+.budget-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:400;
+  color:var(--esp);text-align:center;margin:8px 0 16px;letter-spacing:1px;}
+.budget-num sup{font-size:1.3rem;vertical-align:super;color:var(--br);}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--br) var(--pct,2.8%),var(--stone) var(--pct,2.8%));
+  outline:none;cursor:pointer;border-radius:2px;}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
+  background:var(--esp);border:2px solid var(--br);border-radius:50%;cursor:pointer;transition:transform .15s;}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.range-labels{display:flex;justify-content:space-between;font-size:.73rem;color:var(--tx2);font-weight:300;margin-top:10px;}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media(max-width:540px){.how-grid{grid-template-columns:1fr;}}
+.how-step{text-align:center;padding:20px 14px;}
+.how-icon{font-size:1.8rem;margin-bottom:10px;}
+.how-step h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;color:var(--esp);margin-bottom:5px;}
+.how-step p{font-size:.78rem;color:var(--tx2);font-weight:300;line-height:1.6;}
+
+/* ── CONTACT BUTTONS ── */
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+@media(max-width:480px){.contact-row{grid-template-columns:1fr;}}
+.contact-btn{display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 18px;border-radius:var(--radius);border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.5px;
+  transition:all .2s;text-decoration:none;}
+.btn-email{background:var(--esp);color:var(--iv);}
+.btn-email:hover{background:var(--esp2);box-shadow:0 4px 20px rgba(44,31,20,.2);}
+.btn-wa{background:var(--wa);color:#fff;}
+.btn-wa:hover{background:#1ebe5d;box-shadow:0 4px 20px rgba(37,211,102,.3);}
+.contact-note{font-size:.76rem;color:var(--tx2);text-align:center;margin-top:12px;font-weight:300;}
+
+/* ── SUBMIT ── */
+.submit-btn{width:100%;padding:17px 24px;background:var(--esp);color:var(--iv);border:none;
+  border-radius:2px;font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;
+  letter-spacing:2px;cursor:pointer;transition:all .22s;margin-top:4px;position:relative;overflow:hidden;}
+.submit-btn:hover:not(:disabled){background:var(--esp2);letter-spacing:3px;box-shadow:0 6px 30px rgba(44,31,20,.2);}
+.submit-btn:disabled{opacity:.7;cursor:not-allowed;letter-spacing:2px;}
+.submit-btn .spinner{display:none;width:18px;height:18px;border:2px solid rgba(250,247,242,.3);
+  border-top-color:var(--iv);border-radius:50%;animation:spin .6s linear infinite;margin:0 auto;}
+.submit-btn.loading .btn-text{display:none;}
+.submit-btn.loading .spinner{display:block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.form-note{text-align:center;font-size:.75rem;color:var(--tx2);font-weight:300;margin-top:14px;line-height:1.6;}
+.req{color:var(--br);}
+
+/* ── SUCCESS ── */
+#success-view{display:none;text-align:center;padding:70px 24px;}
+#success-view.active{display:block;animation:riseIn .5s ease forwards;}
+.success-ring{width:72px;height:72px;border:1px solid var(--br);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;}
+.success-ring::before{content:'';position:absolute;inset:5px;border:1px solid rgba(160,132,92,.3);border-radius:50%;}
+.success-ring svg{width:28px;height:28px;stroke:var(--br);stroke-width:1.5;fill:none;}
+#success-view h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;
+  color:var(--esp);margin-bottom:14px;letter-spacing:1px;}
+#success-view p{font-size:.92rem;color:var(--tx2);max-width:440px;margin:0 auto;line-height:1.75;font-weight:300;}
+.ref-box{background:var(--iv2);border:1px solid var(--stone);border-radius:var(--radius);
+  padding:14px 20px;margin:20px auto;max-width:340px;font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;color:var(--esp);letter-spacing:3px;}
+.ref-label{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:var(--tx2);font-family:'Outfit',sans-serif;margin-bottom:4px;}
+.post-submit-actions{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:28px auto 0;}
+.psa-btn{display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 20px;border-radius:var(--radius);border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.88rem;font-weight:500;transition:all .2s;text-decoration:none;}
+
+/* ── FOOTER ── */
+.site-footer{text-align:center;padding:32px 20px;font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--warm);border-top:1px solid var(--stone);background:#fff;}
+
+/* ── FLOATING CONTACT ── */
+.float-bar{position:fixed;bottom:90px;right:24px;display:flex;flex-direction:column;gap:10px;z-index:800;}
+.float-btn{width:50px;height:50px;border-radius:50%;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  box-shadow:0 4px 18px rgba(0,0,0,.2);transition:all .2s;position:relative;}
+.float-wa{background:var(--wa);color:#fff;}
+.float-wa:hover{transform:scale(1.1);background:#1ebe5d;}
+.float-email{background:var(--esp);color:var(--br2);border:1px solid rgba(196,168,118,.3);}
+.float-email:hover{transform:scale(1.1);}
+.float-tooltip{position:absolute;right:60px;background:var(--esp);color:var(--iv);
+  font-size:.72rem;padding:5px 12px;border-radius:20px;white-space:nowrap;opacity:0;
+  pointer-events:none;transition:opacity .2s;font-family:'Outfit',sans-serif;letter-spacing:.5px;}
+.float-btn:hover .float-tooltip{opacity:1;}
+
+/* ── ADMIN TRIGGER ── */
+#admin-trigger{position:fixed;bottom:28px;right:24px;background:var(--esp);
+  border:1px solid rgba(196,168,118,.25);color:var(--warm);font-family:'Outfit',sans-serif;
+  font-size:.72rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+  padding:9px 18px;border-radius:2px;cursor:pointer;z-index:900;transition:all .2s;
+  display:flex;align-items:center;gap:7px;}
+#admin-trigger:hover{border-color:var(--br2);color:var(--br2);}
+
+/* ── MODALS ── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(44,31,20,.8);
+  backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  padding:44px 40px;width:min(440px,100%);text-align:center;
+  box-shadow:0 24px 60px rgba(44,31,20,.25);animation:riseIn .3s ease forwards;}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--esp);margin-bottom:8px;}
+.modal p{font-size:.82rem;color:var(--tx2);font-weight:300;margin-bottom:24px;line-height:1.6;}
+.modal input,.modal select{width:100%;background:var(--iv);border:1px solid var(--stone);
+  border-radius:2px;padding:13px 16px;font-family:'Outfit',sans-serif;font-size:.95rem;
+  color:var(--esp);outline:none;text-align:center;letter-spacing:3px;margin-bottom:14px;transition:border-color .2s;}
+.modal input:focus,.modal select:focus{border-color:var(--br);}
+.modal-err{font-size:.78rem;color:var(--red);margin-bottom:14px;display:none;font-weight:400;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.modal-btns button{padding:12px;border-radius:2px;font-family:'Outfit',sans-serif;
+  font-size:.85rem;font-weight:500;cursor:pointer;transition:all .18s;border:none;}
+.btn-primary{background:var(--esp);color:var(--iv);}
+.btn-primary:hover{background:var(--esp2);}
+.btn-ghost{background:transparent;border:1px solid var(--stone)!important;color:var(--tx2);}
+.btn-ghost:hover{border-color:var(--br)!important;color:var(--br);}
+
+/* ── APPOINTMENT MODAL ── */
+.appt-modal{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  padding:40px;width:min(500px,100%);text-align:left;
+  box-shadow:0 24px 60px rgba(44,31,20,.25);animation:riseIn .3s ease forwards;max-height:90vh;overflow-y:auto;}
+.appt-modal h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--esp);margin-bottom:4px;}
+.appt-modal .sub{font-size:.8rem;color:var(--tx2);margin-bottom:22px;}
+.appt-modal .field{margin-bottom:14px;}
+.appt-modal label{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--br);display:block;margin-bottom:6px;}
+.appt-modal input,.appt-modal select,.appt-modal textarea{
+  width:100%;background:var(--iv);border:1px solid var(--stone);border-radius:2px;
+  padding:11px 14px;font-family:'Outfit',sans-serif;font-size:.88rem;color:var(--esp);
+  outline:none;transition:border-color .2s;}
+.appt-modal input:focus,.appt-modal select:focus,.appt-modal textarea:focus{border-color:var(--br);}
+.appt-modal textarea{min-height:70px;resize:vertical;}
+.appt-btns{display:flex;gap:10px;margin-top:20px;}
+.appt-btns button{flex:1;padding:12px;border-radius:2px;font-family:'Outfit',sans-serif;
+  font-size:.85rem;font-weight:500;cursor:pointer;transition:all .18s;border:none;}
+
+/* ── ADMIN PANEL ── */
+#admin-panel{display:none;background:var(--iv);min-height:100vh;}
+.admin-bar{background:var(--esp);padding:0 32px;height:60px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid rgba(196,168,118,.2);position:sticky;top:0;z-index:100;}
+.admin-brand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--iv);font-weight:300;letter-spacing:2px;}
+.admin-brand span{color:var(--br2);}
+.admin-bar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn-bar{padding:7px 16px;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:all .15s;border:none;}
+.btn-gold{background:var(--br2);color:var(--esp);}
+.btn-gold:hover{background:var(--warm);}
+.btn-outline-bar{background:transparent;border:1px solid rgba(196,168,118,.3)!important;color:var(--warm);}
+.btn-outline-bar:hover{border-color:var(--br2)!important;color:var(--br2);}
+.btn-red-bar{background:transparent;border:1px solid rgba(155,58,42,.3)!important;color:#e07060;}
+.btn-red-bar:hover{background:rgba(155,58,42,.1);}
+.admin-body{max-width:1380px;margin:0 auto;padding:36px 28px 80px;}
+
+/* ── ADMIN TABS ── */
+.admin-tabs{display:flex;gap:0;margin-bottom:28px;border:1px solid var(--stone);border-radius:var(--radius);overflow:hidden;background:#fff;}
+.tab-btn{flex:1;padding:12px 8px;background:transparent;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:1px;
+  text-transform:uppercase;color:var(--tx2);transition:all .2s;border-right:1px solid var(--stone);}
+.tab-btn:last-child{border-right:none;}
+.tab-btn.active{background:var(--esp);color:var(--iv);}
+.tab-btn:hover:not(.active){background:var(--iv2);color:var(--esp);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px;}
+.stat{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  padding:22px 20px;box-shadow:var(--card-shadow);}
+.stat.accent{border-top:3px solid var(--br);}
+.stat.hot-stat{border-top:3px solid var(--hot);}
+.stat.grn-stat{border-top:3px solid var(--grn);}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;
+  color:var(--esp);line-height:1;margin-bottom:6px;}
+.stat-lbl{font-size:.67rem;text-transform:uppercase;letter-spacing:2px;color:var(--tx2);font-weight:500;}
+.stat-sub{font-size:.72rem;color:var(--tx2);margin-top:4px;}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.filter-bar input,.filter-bar select{background:#fff;border:1px solid var(--stone);border-radius:2px;
+  padding:9px 14px;font-family:'Outfit',sans-serif;font-size:.82rem;color:var(--esp);
+  outline:none;transition:border-color .2s;}
+.filter-bar input{flex:1;min-width:160px;}
+.filter-bar input:focus,.filter-bar select:focus{border-color:var(--br);}
+
+/* ── TABLE ── */
+.panel{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--card-shadow);}
+.panel-head{padding:18px 24px;border-bottom:1px solid var(--stone);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.panel-head h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--esp);}
+.panel-head-right{display:flex;gap:8px;align-items:center;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.82rem;}
+thead th{background:var(--iv);color:var(--br);text-align:left;padding:11px 14px;font-weight:600;
+  font-size:.67rem;text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--stone);white-space:nowrap;cursor:pointer;user-select:none;}
+thead th:hover{color:var(--esp);}
+thead th.sort-asc::after{content:' ↑';}
+thead th.sort-desc::after{content:' ↓';}
+tbody tr{border-bottom:1px solid var(--iv2);transition:background .12s;}
+tbody tr:hover{background:var(--iv);}
+tbody td{padding:12px 14px;color:var(--esp);font-weight:300;vertical-align:middle;white-space:nowrap;}
+td strong{font-weight:500;}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.67rem;
+  font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.chip-hot{background:rgba(192,57,43,.1);color:var(--hot);border:1px solid rgba(192,57,43,.25);}
+.chip-warm{background:rgba(230,126,34,.1);color:var(--warm-c);border:1px solid rgba(230,126,34,.25);}
+.chip-cold{background:rgba(41,128,185,.08);color:var(--cold);border:1px solid rgba(41,128,185,.2);}
+.chip-appt{background:rgba(42,122,75,.1);color:var(--grn);border:1px solid rgba(42,122,75,.25);}
+.action-btns{display:flex;gap:4px;flex-wrap:wrap;}
+.tbl-btn{padding:5px 9px;border-radius:2px;font-size:.68rem;font-weight:500;cursor:pointer;
+  border:none;transition:all .15s;letter-spacing:.5px;font-family:'Outfit',sans-serif;white-space:nowrap;}
+.tbl-wa{background:rgba(37,211,102,.12);color:#1a9e4c;border:1px solid rgba(37,211,102,.3)!important;}
+.tbl-wa:hover{background:var(--wa);color:#fff;}
+.tbl-em{background:rgba(44,31,20,.07);color:var(--esp);border:1px solid rgba(44,31,20,.15)!important;}
+.tbl-em:hover{background:var(--esp);color:var(--iv);}
+.tbl-cal{background:rgba(66,133,244,.1);color:#4285F4;border:1px solid rgba(66,133,244,.3)!important;}
+.tbl-cal:hover{background:#4285F4;color:#fff;}
+.tbl-appt{background:rgba(42,122,75,.1);color:var(--grn);border:1px solid rgba(42,122,75,.3)!important;}
+.tbl-appt:hover{background:var(--grn);color:#fff;}
+.tbl-status{background:rgba(160,132,92,.1);color:var(--br);border:1px solid rgba(160,132,92,.3)!important;}
+.tbl-status:hover{background:var(--br);color:#fff;}
+.del-btn{background:none;border:none;cursor:pointer;color:rgba(155,58,42,.4);
+  font-size:1.1rem;padding:4px 8px;border-radius:2px;transition:all .12s;line-height:1;}
+.del-btn:hover{color:var(--red);background:rgba(155,58,42,.06);}
+.empty-state{text-align:center;padding:64px 24px;}
+.empty-state .ei{font-size:2.5rem;margin-bottom:16px;opacity:.3;}
+.empty-state h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--esp);margin-bottom:6px;}
+.empty-state p{font-size:.83rem;color:var(--tx2);font-weight:300;}
+
+/* ── SHARE BANNER ── */
+.share-banner{background:linear-gradient(135deg,var(--esp),var(--esp2));border:1px solid rgba(196,168,118,.2);
+  border-radius:var(--radius);padding:22px 28px;margin-bottom:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.sb-left h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--iv);margin-bottom:4px;}
+.sb-left p{font-size:.78rem;color:var(--warm);font-weight:300;}
+.sb-right{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;}
+.link-pill{background:rgba(196,168,118,.08);border:1px solid rgba(196,168,118,.25);border-radius:2px;
+  padding:8px 16px;font-family:'Outfit',sans-serif;font-size:.75rem;color:var(--br2);
+  letter-spacing:.5px;cursor:pointer;transition:all .15s;}
+.link-pill:hover{background:rgba(196,168,118,.15);border-color:var(--br2);}
+.copy-success{font-size:.72rem;color:var(--br2);margin-top:5px;display:none;}
+
+/* ── ANALYTICS ── */
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px;}
+.analytics-card{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--card-shadow);}
+.analytics-card h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;
+  color:var(--esp);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--stone);}
+.bar-chart{display:flex;flex-direction:column;gap:8px;}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:.78rem;}
+.bar-label{width:110px;color:var(--tx2);font-weight:400;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{flex:1;height:8px;background:var(--stone);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--br),var(--br2));transition:width .5s ease;}
+.bar-val{width:32px;color:var(--esp);font-weight:500;text-align:right;flex-shrink:0;}
+.funnel-row{display:flex;justify-content:space-around;align-items:flex-end;height:120px;gap:8px;}
+.funnel-bar{flex:1;border-radius:2px 2px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;}
+.funnel-bar span{font-size:.68rem;color:var(--tx2);}
+.donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+.donut-legend{display:flex;flex-direction:column;gap:6px;}
+.leg-row{display:flex;align-items:center;gap:7px;font-size:.75rem;color:var(--tx2);}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* ── REMINDERS PANEL ── */
+.rem-list{display:flex;flex-direction:column;gap:10px;}
+.rem-item{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);
+  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.rem-item.overdue{border-left:3px solid var(--red);}
+.rem-item.soon{border-left:3px solid var(--warm-c);}
+.rem-item.ok{border-left:3px solid var(--grn);}
+.rem-info h5{font-size:.88rem;font-weight:500;color:var(--esp);margin-bottom:3px;}
+.rem-info p{font-size:.76rem;color:var(--tx2);}
+.rem-badge{font-size:.68rem;padding:3px 10px;border-radius:20px;font-weight:600;}
+.badge-overdue{background:rgba(155,58,42,.1);color:var(--red);}
+.badge-soon{background:rgba(230,126,34,.1);color:var(--warm-c);}
+.badge-ok{background:rgba(42,122,75,.1);color:var(--grn);}
+
+/* ── SETUP GUIDE ── */
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+.setup-step{background:#fff;border:1px solid var(--stone);border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);}
+.setup-step-num{width:32px;height:32px;background:var(--esp);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--br2);font-size:.8rem;font-weight:600;margin-bottom:12px;}
+.setup-step h4{font-size:.88rem;font-weight:600;color:var(--esp);margin-bottom:6px;}
+.setup-step p{font-size:.78rem;color:var(--tx2);line-height:1.6;font-weight:300;}
+.setup-step a{color:var(--br);text-decoration:none;}
+.setup-step a:hover{text-decoration:underline;}
+.code-block{background:var(--iv2);border:1px solid var(--stone);border-radius:2px;
+  padding:10px 14px;font-family:'Courier New',monospace;font-size:.75rem;color:var(--esp);
+  margin-top:8px;word-break:break-all;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--esp);color:var(--iv);padding:12px 24px;border-radius:2px;
+  font-size:.82rem;letter-spacing:.5px;z-index:9999;opacity:0;transition:all .3s;
+  pointer-events:none;border:1px solid rgba(196,168,118,.2);white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .admin-bar{padding:0 16px;height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding:10px 16px;}
+  .admin-body{padding:20px 14px 80px;}
+  .admin-tabs{overflow-x:auto;}
+  .tab-btn{font-size:.65rem;padding:10px 6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ CLIENT PORTAL ═══════ -->
+<div id="client-section">
+  <div class="hero">
+    <div class="wordmark">
+      <div class="wline"></div>
+      <div class="wemblem"><span style="font-size:18px">🍽</span></div>
+      <div class="wline r"></div>
+    </div>
+    <h1 class="hero-title">zjArtsy <em>Catering</em></h1>
+    <p class="hero-sub">Artisan Flavors &nbsp;·&nbsp; Refined Experiences</p>
+    <p class="hero-desc">Tell us about your event and we'll craft a bespoke proposal just for you. We respond within 24 hours.</p>
+    <div class="hero-badge">💬 We also reply on WhatsApp</div>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-intro">
+      <h2>Event Inquiry Form</h2>
+      <p>Fields marked <span class="req">*</span> are required &nbsp;·&nbsp; All prices in USD</p>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div id="inquiry-form">
+
+      <!-- HOW IT WORKS -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">→</div><div class="card-title">How It Works</div></div>
+        <div class="how-grid">
+          <div class="how-step"><div class="how-icon">📝</div><h4>Submit Inquiry</h4><p>Fill in your event details and we'll receive your request instantly.</p></div>
+          <div class="how-step"><div class="how-icon">📅</div><h4>Get Appointment</h4><p>We'll schedule a consultation and send a calendar confirmation to you.</p></div>
+          <div class="how-step"><div class="how-icon">🎉</div><h4>Perfect Event</h4><p>Receive reminders, a custom proposal, and full catering service.</p></div>
+        </div>
+      </div>
+
+      <!-- 01 PERSONAL -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">01</div><div class="card-title">Personal Information</div></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="f-name" placeholder="Your full name" oninput="updateProgress()">
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="f-phone" placeholder="+92 300 0000000" oninput="updateProgress()">
+            <span class="field-hint">We'll send appointment confirmation on WhatsApp</span>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="f-email" placeholder="you@example.com" oninput="updateProgress()">
+            <span class="field-hint">For calendar invite & detailed proposal</span>
+          </div>
+          <div class="field">
+            <label>City / Location <span class="req">*</span></label>
+            <input type="text" id="f-city" placeholder="City, Country" oninput="updateProgress()">
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 EVENT -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">02</div><div class="card-title">Event Details</div></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Event Type <span class="req">*</span></label>
+            <select id="f-type" onchange="updateProgress()">
+              <option value="">— Select Type —</option>
+              <option>Wedding Reception</option><option>Engagement Ceremony</option>
+              <option>Walima / Nikah</option><option>Corporate Dinner</option>
+              <option>Birthday Celebration</option><option>Anniversary Party</option>
+              <option>Private Dinner Party</option><option>Graduation Celebration</option>
+              <option>Charity Gala</option><option>Eid Celebration</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Event Date <span class="req">*</span></label>
+            <input type="date" id="f-date" onchange="updateProgress()">
+          </div>
+          <div class="field">
+            <label>Expected Guests <span class="req">*</span></label>
+            <select id="f-guests" onchange="updateProgress()">
+              <option value="">— Select Range —</option>
+              <option>Under 50</option><option>50 – 100</option><option>100 – 200</option>
+              <option>200 – 300</option><option>300 – 500</option><option>500+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Venue Name / Address</label>
+            <input type="text" id="f-venue" placeholder="Venue or location name">
+          </div>
+          <div class="field">
+            <label>Preferred Consultation Time</label>
+            <select id="f-pref-time">
+              <option value="">— Select Preference —</option>
+              <option>Morning (9 AM – 12 PM)</option>
+              <option>Afternoon (12 PM – 4 PM)</option>
+              <option>Evening (4 PM – 7 PM)</option>
+              <option>Flexible / Anytime</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>How did you hear about us?</label>
+            <select id="f-source">
+              <option value="">— Select —</option>
+              <option>WhatsApp / Friend Referral</option>
+              <option>Instagram</option><option>Google Search</option>
+              <option>Facebook</option><option>Past Client</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 SERVICES -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">03</div><div class="card-title">Services Required</div></div>
+        <div class="svc-grid">
+          <label class="svc"><input type="checkbox" value="Full Catering Service"><span>Full Catering Service</span></label>
+          <label class="svc"><input type="checkbox" value="BBQ &amp; Live Grill"><span>BBQ &amp; Live Grill</span></label>
+          <label class="svc"><input type="checkbox" value="Dessert &amp; Pastry Bar"><span>Dessert &amp; Pastry Bar</span></label>
+          <label class="svc"><input type="checkbox" value="Beverages &amp; Drinks"><span>Beverages &amp; Drinks</span></label>
+          <label class="svc"><input type="checkbox" value="Professional Wait Staff"><span>Professional Wait Staff</span></label>
+          <label class="svc"><input type="checkbox" value="Floral &amp; Decor"><span>Floral &amp; Decor</span></label>
+          <label class="svc"><input type="checkbox" value="Tent &amp; Furniture"><span>Tent &amp; Furniture</span></label>
+          <label class="svc"><input type="checkbox" value="Event Photography"><span>Event Photography</span></label>
+          <label class="svc"><input type="checkbox" value="Traditional Cuisine"><span>Traditional Cuisine</span></label>
+          <label class="svc"><input type="checkbox" value="Live Cooking Station"><span>Live Cooking Station</span></label>
+        </div>
+      </div>
+
+      <!-- 04 BUDGET -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">04</div><div class="card-title">Budget &amp; Additional Notes</div></div>
+        <div class="field" style="margin-bottom:24px">
+          <label>Estimated Budget (PKR)</label>
+          <div class="budget-num"><sup>₨</sup><span id="budget-val">50,000</span></div>
+          <input type="range" id="f-budget" min="10000" max="2000000" step="10000" value="50000" oninput="updateBudget(this.value)">
+          <div class="range-labels"><span>₨10,000</span><span>₨20,00,000+</span></div>
+        </div>
+        <div class="field" style="margin-bottom:24px">
+          <label>Special Requests / Notes</label>
+          <textarea id="f-notes" placeholder="Dietary restrictions, cuisine preferences, theme details, any specific requirements…"></textarea>
+        </div>
+        <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+          <span class="btn-text">Submit Inquiry & Book Consultation</span>
+          <div class="spinner"></div>
+        </button>
+        <p class="form-note">🔒 Your information is private and used solely to prepare your personalized proposal.</p>
+      </div>
+
+      <!-- 05 DIRECT CONTACT -->
+      <div class="card">
+        <div class="card-head"><div class="card-num">05</div><div class="card-title">Contact Us Directly</div></div>
+        <p style="font-size:.87rem;color:var(--tx2);font-weight:300;margin-bottom:18px;line-height:1.7;">Prefer to reach out directly? Message us on WhatsApp or email — we respond within hours.</p>
+        <div class="contact-row">
+          <a class="contact-btn btn-email" href="mailto:hello@zjartsy.com?subject=Event%20Inquiry%20—%20zjArtsy%20Catering">
+            ✉️ &nbsp;Send Email
+          </a>
+          <a class="contact-btn btn-wa" id="wa-direct-btn" href="#" target="_blank" onclick="openWA(event)">
+            💬 &nbsp;WhatsApp Us
+          </a>
+        </div>
+        <p class="contact-note" id="contact-note-text">📧 hello@zjartsy.com &nbsp;·&nbsp; 📱 Mon–Sat, 9AM–7PM</p>
+      </div>
+
+    </div><!-- #inquiry-form -->
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-view">
+      <div class="success-ring">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Inquiry Received!</h2>
+      <div class="ref-box">
+        <div class="ref-label">Reference Number</div>
+        <span id="ref-number">—</span>
+      </div>
+      <p>Thank you for choosing <strong>zjArtsy Catering</strong>. Our team will contact you within <strong>24 hours</strong> to confirm your consultation appointment.<br><br>You'll receive a <strong>WhatsApp message & email</strong> with your appointment details and a calendar invite.</p>
+      <div class="post-submit-actions" id="post-actions">
+        <a class="psa-btn" id="wa-followup-btn" href="#" target="_blank" style="background:var(--wa);color:#fff;" onclick="openWAFollowup(event)">💬 Message Us on WhatsApp</a>
+        <a class="psa-btn" href="mailto:hello@zjartsy.com?subject=Event%20Inquiry%20Follow-Up" style="background:var(--esp);color:var(--iv);">✉️ Send a Follow-Up Email</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="site-footer">© 2025 zjArtsy Catering &nbsp;—&nbsp; Artisan Flavors, Refined Experiences</div>
+</div><!-- #client-section -->
+
+<!-- FLOATING CONTACT -->
+<div class="float-bar" id="float-bar">
+  <div style="position:relative;display:flex;align-items:center;">
+    <button class="float-btn float-wa" onclick="openWA(event)">💬</button>
+    <span class="float-tooltip">WhatsApp Us</span>
+  </div>
+  <div style="position:relative;display:flex;align-items:center;">
+    <button class="float-btn float-email" onclick="window.location.href='mailto:hello@zjartsy.com?subject=Event%20Inquiry'">✉️</button>
+    <span class="float-tooltip">Send Email</span>
+  </div>
+</div>
+
+<button id="admin-trigger" onclick="openLogin()">🔑 Admin</button>
+
+<!-- LOGIN MODAL -->
+<div class="overlay" id="login-overlay">
+  <div class="modal">
+    <h3>Admin Access</h3>
+    <p>Enter your password to access the dashboard</p>
+    <input type="password" id="pw-field" placeholder="Password" onkeydown="if(event.key==='Enter')checkPassword()">
+    <div class="modal-err" id="pw-err">Incorrect password. Please try again.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="checkPassword()">Sign In</button>
+      <button class="btn-ghost" onclick="closeLogin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPOINTMENT MODAL -->
+<div class="overlay" id="appt-overlay">
+  <div class="appt-modal">
+    <h3>📅 Schedule Appointment</h3>
+    <p class="sub" id="appt-client-name">Schedule a consultation for this client.</p>
+    <div class="field"><label>Appointment Date</label><input type="date" id="appt-date"></div>
+    <div class="field"><label>Appointment Time</label>
+      <select id="appt-time">
+        <option>9:00 AM</option><option>9:30 AM</option><option>10:00 AM</option>
+        <option>10:30 AM</option><option>11:00 AM</option><option>11:30 AM</option>
+        <option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option>
+        <option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+        <option>5:00 PM</option><option>6:00 PM</option>
+      </select>
+    </div>
+    <div class="field"><label>Meeting Type</label>
+      <select id="appt-type">
+        <option>WhatsApp Call</option><option>Video Call (Zoom/Google Meet)</option>
+        <option>In-Person Meeting</option><option>Phone Call</option>
+      </select>
+    </div>
+    <div class="field"><label>Notes for Client</label>
+      <textarea id="appt-notes" placeholder="e.g. We'll discuss your menu preferences and provide a detailed quote…"></textarea>
+    </div>
+    <div style="background:var(--iv2);border:1px solid var(--stone);border-radius:2px;padding:12px;margin:12px 0;">
+      <p style="font-size:.76rem;color:var(--tx2);line-height:1.6;">
+        ✅ After confirming: Client receives <strong>WhatsApp notification</strong> + <strong>Google Calendar link</strong><br>
+        ⏰ Automatic reminders will be sent <strong>24h &amp; 1h before</strong> appointment
+      </p>
+    </div>
+    <div class="appt-btns">
+      <button class="btn-primary" onclick="confirmAppointment()">✓ Confirm &amp; Notify Client</button>
+      <button class="btn-ghost" onclick="closeAppt()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS MODAL -->
+<div class="overlay" id="status-overlay">
+  <div class="modal">
+    <h3>Update Lead Status</h3>
+    <p>Change the temperature / stage for this lead</p>
+    <select id="status-select" style="text-align:left;letter-spacing:0;margin-bottom:16px;">
+      <option value="HOT">🔴 HOT — High budget / large event</option>
+      <option value="WARM">🟡 WARM — Medium interest</option>
+      <option value="COLD">🔵 COLD — Low budget / early stage</option>
+      <option value="CONFIRMED">✅ CONFIRMED — Appointment booked</option>
+      <option value="WON">🎉 WON — Closed / contracted</option>
+      <option value="LOST">❌ LOST — Not proceeding</option>
+    </select>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="saveStatus()">Update Status</button>
+      <button class="btn-ghost" onclick="closeStatus()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ ADMIN PANEL ═══════ -->
+<div id="admin-panel">
+  <div class="admin-bar">
+    <div class="admin-brand">zjArtsy Catering <span>· Admin</span></div>
+    <div class="admin-bar-right">
+      <button class="btn-bar btn-gold" onclick="exportCSV()">↓ CSV</button>
+      <button class="btn-bar btn-outline-bar" onclick="exportJSON()">↓ JSON</button>
+      <button class="btn-bar btn-red-bar" onclick="clearAllData()">⚠ Clear</button>
+      <button class="btn-bar btn-outline-bar" onclick="exitAdmin()">← Client View</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- SHARE BANNER -->
+    <div class="share-banner">
+      <div class="sb-left">
+        <h4>📎 Client Inquiry Portal Link</h4>
+        <p>Share this link with potential clients — no branding, clean & professional</p>
+        <div id="share-link-text" style="font-size:.75rem;color:var(--br2);margin-top:5px;word-break:break-all;"></div>
+        <div class="copy-success" id="copy-success">✓ Copied!</div>
+      </div>
+      <div class="sb-right">
+        <button class="link-pill" onclick="copyPortalLink()">📋 Copy</button>
+        <button class="link-pill" onclick="shareViaWhatsApp()">💬 Share WA</button>
+        <button class="link-pill" onclick="shareViaEmail()">✉ Share Email</button>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('leads',this)">📋 Leads CRM</button>
+      <button class="tab-btn" onclick="switchTab('analytics',this)">📊 Analytics</button>
+      <button class="tab-btn" onclick="switchTab('reminders',this)">⏰ Reminders</button>
+      <button class="tab-btn" onclick="switchTab('setup',this)">⚙️ Setup Guide</button>
+    </div>
+
+    <!-- TAB: LEADS -->
+    <div id="tab-leads" class="tab-content active">
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat accent"><div class="stat-val" id="s-total">0</div><div class="stat-lbl">Total Leads</div></div>
+        <div class="stat hot-stat"><div class="stat-val" id="s-hot">0</div><div class="stat-lbl">🔴 Hot Leads</div></div>
+        <div class="stat"><div class="stat-val" id="s-warm">0</div><div class="stat-lbl">🟡 Warm</div></div>
+        <div class="stat grn-stat"><div class="stat-val" id="s-confirmed">0</div><div class="stat-lbl">✅ Confirmed</div></div>
+        <div class="stat"><div class="stat-val" id="s-today">0</div><div class="stat-lbl">Today's Leads</div></div>
+        <div class="stat"><div class="stat-val" id="s-avg">—</div><div class="stat-lbl">Avg. Budget</div></div>
+        <div class="stat"><div class="stat-val" id="s-total-val">—</div><div class="stat-lbl">Pipeline Value</div></div>
+        <div class="stat"><div class="stat-val" id="s-rem">0</div><div class="stat-lbl">Reminders</div></div>
+      </div>
+
+      <!-- FILTER -->
+      <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="🔍 Search by name, phone, city, event…" oninput="renderLeads()">
+        <select id="filter-tier" onchange="renderLeads()">
+          <option value="">All Status</option>
+          <option value="HOT">🔴 Hot</option><option value="WARM">🟡 Warm</option>
+          <option value="COLD">🔵 Cold</option><option value="CONFIRMED">✅ Confirmed</option>
+          <option value="WON">🎉 Won</option><option value="LOST">❌ Lost</option>
+        </select>
+        <select id="filter-type" onchange="renderLeads()">
+          <option value="">All Event Types</option>
+        </select>
+      </div>
+
+      <!-- TABLE -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All Inquiries</h3>
+          <div class="panel-head-right">
+            <span id="lead-count-lbl" style="font-size:.75rem;color:var(--tx2);">0 records</span>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th onclick="sortTable('name')">Name</th>
+                <th>Phone / WA</th>
+                <th>Email</th>
+                <th onclick="sortTable('city')">City</th>
+                <th onclick="sortTable('type')">Event Type</th>
+                <th onclick="sortTable('date')">Event Date</th>
+                <th>Guests</th>
+                <th onclick="sortTable('budget')">Budget</th>
+                <th>Services</th>
+                <th onclick="sortTable('tier')">Status</th>
+                <th>Appointment</th>
+                <th>Actions</th>
+                <th onclick="sortTable('timestamp')">Received</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state">
+            <div class="ei">📋</div>
+            <h4>No Inquiries Yet</h4>
+            <p>When clients submit the form, their details will appear here. Share your portal link to start receiving leads.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- tab-leads -->
+
+    <!-- TAB: ANALYTICS -->
+    <div id="tab-analytics" class="tab-content">
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h4>Leads by Event Type</h4>
+          <div class="bar-chart" id="chart-type"></div>
+        </div>
+        <div class="analytics-card">
+          <h4>Leads by City</h4>
+          <div class="bar-chart" id="chart-city"></div>
+        </div>
+        <div class="analytics-card">
+          <h4>Lead Status Distribution</h4>
+          <div id="chart-status" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="analytics-card">
+          <h4>Budget Ranges</h4>
+          <div class="bar-chart" id="chart-budget"></div>
+        </div>
+        <div class="analytics-card">
+          <h4>Lead Sources</h4>
+          <div class="bar-chart" id="chart-source"></div>
+        </div>
+        <div class="analytics-card">
+          <h4>Services Requested</h4>
+          <div class="bar-chart" id="chart-services"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: REMINDERS -->
+    <div id="tab-reminders" class="tab-content">
+      <div class="panel" style="margin-bottom:18px;">
+        <div class="panel-head">
+          <h3>⏰ Active Reminders</h3>
+          <span id="rem-count-lbl" style="font-size:.75rem;color:var(--tx2);">0 reminders</span>
+        </div>
+        <div style="padding:20px;">
+          <div class="rem-list" id="rem-list"></div>
+          <div class="empty-state" id="rem-empty" style="padding:40px 24px;">
+            <div class="ei">⏰</div>
+            <h4>No Reminders Set</h4>
+            <p>Set reminders from the Leads table using the "Remind" button.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: SETUP GUIDE -->
+    <div id="tab-setup" class="tab-content">
+      <div style="margin-bottom:20px;">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--esp);margin-bottom:6px;">🚀 Full Automation Setup Guide</h3>
+        <p style="font-size:.83rem;color:var(--tx2);">Follow these steps to enable real email/WhatsApp notifications, Google Calendar sync, and auto follow-ups.</p>
+      </div>
+      <div class="setup-grid">
+        <div class="setup-step">
+          <div class="setup-step-num">1</div>
+          <h4>Deploy This File</h4>
+          <p>Upload this HTML file to any static host:</p>
+          <p><a href="https://app.netlify.com/drop" target="_blank">→ Netlify Drop</a> (drag &amp; drop, instant URL)<br>
+          <a href="https://tiiny.host" target="_blank">→ Tiiny.host</a> (free, 1-click)<br>
+          <a href="https://pages.github.com" target="_blank">→ GitHub Pages</a> (free, custom domain)</p>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">2</div>
+          <h4>Email Notifications (Formspree)</h4>
+          <p>1. Go to <a href="https://formspree.io" target="_blank">formspree.io</a><br>
+          2. Create free account → New Form<br>
+          3. Set email to <strong>hello@zjartsy.com</strong><br>
+          4. Copy your Form ID<br>
+          5. Edit this file, find <code>FORMSPREE_ID</code>, paste your ID</p>
+          <div class="code-block">const FORMSPREE_ID = 'xyzabcde';</div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">3</div>
+          <h4>WhatsApp Number</h4>
+          <p>1. Edit this file<br>
+          2. Find <code>ADMIN_WA_NUMBER</code><br>
+          3. Replace with your WhatsApp number<br>
+          (include country code, no + sign)</p>
+          <div class="code-block">const ADMIN_WA = '923001234567';</div>
+          <p style="margin-top:8px;">For <strong>automatic</strong> WA messages, use <a href="https://www.callmebot.com" target="_blank">CallMeBot API</a> (free) or <a href="https://business.whatsapp.com" target="_blank">WhatsApp Business API</a>.</p>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">4</div>
+          <h4>Zapier / Make Automation</h4>
+          <p>Connect to 1000+ apps automatically:<br>
+          1. Go to <a href="https://zapier.com" target="_blank">zapier.com</a> or <a href="https://make.com" target="_blank">make.com</a><br>
+          2. Create: <strong>Webhook → Google Calendar + Gmail + WhatsApp</strong><br>
+          3. Copy webhook URL<br>
+          4. Paste in <code>ZAPIER_WEBHOOK</code> below</p>
+          <div class="code-block">const ZAPIER_WEBHOOK = 'https://hooks.zapier.com/...';</div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">5</div>
+          <h4>Google Calendar Integration</h4>
+          <p>When you confirm an appointment, this portal auto-generates a Google Calendar link for the client.<br><br>
+          For <strong>full two-way sync</strong>, use Zapier:<br>
+          Formspree → Zapier → Google Calendar → send invite to client email</p>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">6</div>
+          <h4>GoHighLevel CRM (Optional)</h4>
+          <p>For professional-grade automation:<br>
+          1. Sign up at <a href="https://www.gohighlevel.com" target="_blank">gohighlevel.com</a><br>
+          2. Create a funnel + form<br>
+          3. Enable SMS + email sequences<br>
+          4. Connect WhatsApp Business<br><br>
+          <strong>Auto follow-ups, lead scoring &amp; pipelines included.</strong></p>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">7</div>
+          <h4>Change Admin Password</h4>
+          <p>For security, change the default password.<br>
+          Find this line in the script:</p>
+          <div class="code-block">const ADMIN_PW = 'zjartsy2024';</div>
+          <p style="margin-top:8px;">Replace <code>zjartsy2024</code> with a strong password.</p>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-num">8</div>
+          <h4>SMS Reminders (Optional)</h4>
+          <p>Use <a href="https://www.twilio.com" target="_blank">Twilio</a> for SMS:<br>
+          1. Create Twilio account<br>
+          2. Add to Zapier: Calendar event → SMS to client<br>
+          3. Templates: "Reminder: Your zjArtsy consultation is tomorrow at [TIME]"<br><br>
+          Or use <strong>EasySendSMS</strong> for Pakistan-based SMS.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- admin-panel -->
+
+<!-- REMINDER MODAL (opened from leads table) -->
+<div class="overlay" id="rem-overlay">
+  <div class="appt-modal">
+    <h3>⏰ Set Reminder</h3>
+    <p class="sub">Schedule a follow-up reminder for this client.</p>
+    <div class="field"><label>Client Name</label><input type="text" id="rem-name" readonly></div>
+    <div class="field"><label>Event Date</label><input type="date" id="rem-date" readonly></div>
+    <div class="field"><label>Remind Me</label>
+      <select id="rem-days">
+        <option value="1">1 day before event</option>
+        <option value="3">3 days before event</option>
+        <option value="7" selected>1 week before event</option>
+        <option value="14">2 weeks before event</option>
+        <option value="30">1 month before event</option>
+      </select>
+    </div>
+    <div class="field"><label>Reminder Note</label>
+      <input type="text" id="rem-note" placeholder="e.g. Confirm final menu with client">
+    </div>
+    <div class="appt-btns">
+      <button class="btn-primary" onclick="saveReminder()">Save Reminder</button>
+      <button class="btn-ghost" onclick="closeReminder()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════
+     CONFIGURATION — EDIT THESE VALUES
+════════════════════════════════════════ -->
+<script>
+// ╔══════════════════════════════════════╗
+// ║  ⚙️  CONFIGURATION — EDIT THESE     ║
+// ╚══════════════════════════════════════╝
+const ADMIN_PW        = 'zjartsy2024';        // Change to your admin password
+const ADMIN_WA        = '923001234567';        // Your WhatsApp number (with country code, no +)
+const ADMIN_EMAIL     = 'hello@zjartsy.com';  // Your admin email
+const BUSINESS_NAME   = 'zjArtsy Catering';
+const FORMSPREE_ID    = '';                   // Paste your Formspree form ID here (e.g. 'xyzabc12')
+const ZAPIER_WEBHOOK  = '';                   // Paste Zapier/Make webhook URL here (optional)
+
+// Storage keys
+const STORE_KEY = 'zjartsy_leads_v3';
+const REM_KEY   = 'zjartsy_reminders_v3';
+
+// ─── State ───
+let currentApptLeadId = null;
+let currentStatusLeadId = null;
+let currentRemLeadId = null;
+let sortKey = 'timestamp';
+let sortDir = -1; // -1 = desc, 1 = asc
+
+// ─── Storage helpers ───
+function getLeads()      { try { return JSON.parse(localStorage.getItem(STORE_KEY))||[]; } catch { return []; } }
+function saveLeads(l)    { localStorage.setItem(STORE_KEY, JSON.stringify(l)); }
+function getReminders()  { try { return JSON.parse(localStorage.getItem(REM_KEY))||[]; } catch { return []; } }
+function saveReminders(r){ localStorage.setItem(REM_KEY, JSON.stringify(r)); }
+
+// ─── Slug / reference number ───
+function genRef() {
+  return 'ZJ-' + Date.now().toString(36).toUpperCase().slice(-6);
+}
+
+// ─── Budget slider ───
+const slider = document.getElementById('f-budget');
+function updateBudget(v) {
+  const pct = ((v - slider.min)/(slider.max - slider.min))*100;
+  slider.style.setProperty('--pct', pct+'%');
+  document.getElementById('budget-val').textContent = Number(v).toLocaleString('en-PK');
+}
+updateBudget(slider.value);
+
+// ─── Progress bar ───
+function updateProgress() {
+  const fields = ['f-name','f-phone','f-city','f-type','f-date','f-guests'];
+  const filled = fields.filter(id => document.getElementById(id)?.value?.trim()).length;
+  const pct = Math.round((filled / fields.length) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+// ─── Service toggles ───
+document.querySelectorAll('.svc').forEach(l => {
+  l.addEventListener('change', () => l.classList.toggle('checked', l.querySelector('input').checked));
+});
+
+// ─── WhatsApp helpers ───
+function openWA(e) {
+  e?.preventDefault();
+  const msg = encodeURIComponent(`Hello ${BUSINESS_NAME}! 👋\n\nI'm interested in your catering services for an upcoming event. Could you please share more details?`);
+  window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`, '_blank');
+}
+function openWAFollowup(e) {
+  e?.preventDefault();
+  const ref = document.getElementById('ref-number').textContent;
+  const msg = encodeURIComponent(`Hello ${BUSINESS_NAME}! 👋\n\nI just submitted an event inquiry (Ref: ${ref}) and wanted to follow up. Looking forward to hearing from you!`);
+  window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`, '_blank');
+}
+
+// ─── Tier calculator ───
+function calcTier(budget, guests) {
+  const b = parseInt(budget);
+  const big = guests && (guests.includes('300')||guests.includes('500'));
+  if (b >= 500000 || big) return 'HOT';
+  if (b >= 150000)        return 'WARM';
+  return 'COLD';
+}
+
+// ─── Toast ───
+function showToast(msg, dur=3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ─── SUBMIT FORM ───
+async function submitForm() {
+  const name    = document.getElementById('f-name').value.trim();
+  const phone   = document.getElementById('f-phone').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const city    = document.getElementById('f-city').value.trim();
+  const type    = document.getElementById('f-type').value;
+  const date    = document.getElementById('f-date').value;
+  const guests  = document.getElementById('f-guests').value;
+  const venue   = document.getElementById('f-venue').value.trim();
+  const budget  = document.getElementById('f-budget').value;
+  const notes   = document.getElementById('f-notes').value.trim();
+  const pTime   = document.getElementById('f-pref-time').value;
+  const source  = document.getElementById('f-source').value;
+
+  // Validate
+  const required = {name, phone, city, type, date, guests};
+  let hasError = false;
+  Object.entries(required).forEach(([key, val]) => {
+    const idMap = {name:'f-name',phone:'f-phone',city:'f-city',type:'f-type',date:'f-date',guests:'f-guests'};
+    const el = document.getElementById(idMap[key]);
+    if (!val) { el?.classList.add('error'); hasError = true; }
+    else el?.classList.remove('error');
+  });
+  if (hasError) { showToast('⚠ Please fill in all required fields (highlighted in red).'); return; }
+
+  const services = [...document.querySelectorAll('.svc input:checked')].map(i=>i.value);
+  const ref = genRef();
+  const lead = {
+    id: Date.now(), ref,
+    timestamp: new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}),
+    name, phone, email, city, type, date, guests, venue,
+    budget: parseInt(budget), services, notes, pTime, source,
+    tier: calcTier(budget, guests),
+    appointment: null
+  };
+
+  // Disable button
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.classList.add('loading');
+
+  // Save locally
+  const leads = getLeads(); leads.unshift(lead); saveLeads(leads);
+
+  // ── Send to Formspree (email notification) ──
+  if (FORMSPREE_ID) {
+    try {
+      await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: `🎉 New Event Inquiry [${ref}] — ${name} | ${type}`,
+          reference: ref,
+          name, phone, email, city, eventType: type, eventDate: date,
+          guests, venue, budget: '₨' + Number(budget).toLocaleString(),
+          services: services.join(', ') || 'None selected',
+          notes: notes || 'None',
+          preferredTime: pTime || 'Not specified',
+          source: source || 'Not specified',
+          tier: lead.tier,
+          submittedAt: lead.timestamp
+        })
+      });
+    } catch(e) { console.warn('Formspree error:', e); }
+  }
+
+  // ── Send to Zapier/Make webhook ──
+  if (ZAPIER_WEBHOOK) {
+    try {
+      await fetch(ZAPIER_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...lead, adminEmail: ADMIN_EMAIL, adminWA: ADMIN_WA })
+      });
+    } catch(e) { console.warn('Zapier webhook error:', e); }
+  }
+
+  // Show success
+  btn.disabled = false; btn.classList.remove('loading');
+  document.getElementById('inquiry-form').style.display = 'none';
+  document.getElementById('success-view').classList.add('active');
+  document.getElementById('float-bar').style.display = 'none';
+  document.getElementById('ref-number').textContent = ref;
+
+  // Notify admin via WhatsApp (opens in new tab)
+  setTimeout(() => {
+    const msg = encodeURIComponent(
+      `🎉 NEW INQUIRY [${ref}]\n\n` +
+      `👤 ${name}\n📱 ${phone}\n📧 ${email||'—'}\n📍 ${city}\n\n` +
+      `🎊 ${type} | 📅 ${date}\n👥 ${guests} guests\n💰 ₨${Number(budget).toLocaleString()}\n\n` +
+      `⚡ Status: ${lead.tier}\n🔗 Open admin panel to schedule appointment.`
+    );
+    // Auto-open WhatsApp to self-notify (admin)
+    // Comment the line below if you don't want this popup
+    // window.open(`https://wa.me/${ADMIN_WA}?text=${msg}`, '_blank');
+  }, 800);
+}
+
+// ─── LOGIN ───
+function openLogin()  { document.getElementById('login-overlay').classList.add('open'); setTimeout(()=>document.getElementById('pw-field').focus(),80); }
+function closeLogin() { document.getElementById('login-overlay').classList.remove('open'); }
+function checkPassword() {
+  if (document.getElementById('pw-field').value === ADMIN_PW) { closeLogin(); launchAdmin(); }
+  else { document.getElementById('pw-err').style.display='block'; document.getElementById('pw-field').value=''; document.getElementById('pw-field').focus(); }
+}
+
+// ─── ADMIN ───
+function launchAdmin() {
+  document.getElementById('client-section').style.display='none';
+  document.getElementById('float-bar').style.display='none';
+  document.getElementById('admin-panel').style.display='block';
+  document.getElementById('admin-trigger').style.display='none';
+  document.getElementById('share-link-text').textContent = window.location.href;
+  populateTypeFilter();
+  renderLeads();
+  renderReminders();
+  renderAnalytics();
+}
+function exitAdmin() {
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('client-section').style.display='block';
+  document.getElementById('float-bar').style.display='flex';
+  document.getElementById('admin-trigger').style.display='flex';
+}
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'analytics') renderAnalytics();
+  if (name === 'reminders') renderReminders();
+}
+
+// ─── POPULATE TYPE FILTER ───
+function populateTypeFilter() {
+  const leads = getLeads();
+  const types = [...new Set(leads.map(l=>l.type))].filter(Boolean);
+  const sel = document.getElementById('filter-type');
+  sel.innerHTML = '<option value="">All Event Types</option>' + types.map(t=>`<option>${t}</option>`).join('');
+}
+
+// ─── RENDER LEADS ───
+function renderLeads() {
+  let leads = getLeads();
+  const reminders = getReminders();
+  const search = document.getElementById('search-input')?.value.toLowerCase()||'';
+  const tierFilter = document.getElementById('filter-tier')?.value||'';
+  const typeFilter = document.getElementById('filter-type')?.value||'';
+
+  // Filter
+  if (search) leads = leads.filter(l =>
+    [l.name,l.phone,l.email,l.city,l.type,l.venue,l.notes].some(v=>String(v||'').toLowerCase().includes(search))
+  );
+  if (tierFilter) leads = leads.filter(l=>l.tier===tierFilter);
+  if (typeFilter) leads = leads.filter(l=>l.type===typeFilter);
+
+  // Sort
+  leads = leads.slice().sort((a,b) => {
+    let va = a[sortKey]||'', vb = b[sortKey]||'';
+    if (sortKey==='budget') { va=+va; vb=+vb; }
+    return va<vb ? sortDir : va>vb ? -sortDir : 0;
+  });
+
+  const tbody = document.getElementById('leads-tbody');
+  const empty = document.getElementById('empty-state');
+  document.getElementById('lead-count-lbl').textContent = leads.length + (leads.length===1?' record':' records');
+
+  if (!leads.length) { tbody.innerHTML=''; empty.style.display='block'; }
+  else {
+    empty.style.display='none';
+    tbody.innerHTML = leads.map((l,i) => {
+      const hasRem = reminders.some(r=>r.leadId===l.id);
+      const tierClass = l.tier==='HOT'?'hot':l.tier==='WARM'?'warm':l.tier==='CONFIRMED'||l.tier==='WON'?'appt':'cold';
+      const apptInfo = l.appointment ? `<span class="chip chip-appt" style="font-size:.63rem;">${l.appointment.date} ${l.appointment.time}</span>` : '—';
+      return `<tr>
+        <td style="opacity:.4;font-size:.73rem">${i+1}</td>
+        <td><strong>${esc(l.name)}</strong><br><span style="font-size:.7rem;color:var(--tx2)">${esc(l.ref||'')}</span></td>
+        <td>${esc(l.phone)}</td>
+        <td style="font-size:.76rem">${esc(l.email||'—')}</td>
+        <td>${esc(l.city||'—')}</td>
+        <td>${esc(l.type)}</td>
+        <td>${l.date}</td>
+        <td>${esc(l.guests)}</td>
+        <td><strong>₨${Number(l.budget).toLocaleString()}</strong></td>
+        <td style="max-width:120px;white-space:normal;font-size:.72rem;color:var(--tx2)">${(l.services||[]).slice(0,2).join(', ')+(l.services?.length>2?' …':'') ||'—'}</td>
+        <td><span class="chip chip-${tierClass}">${l.tier}</span></td>
+        <td>${apptInfo}</td>
+        <td>
+          <div class="action-btns">
+            <button class="tbl-btn tbl-wa"     onclick="waClient(${l.id})">💬 WA</button>
+            <button class="tbl-btn tbl-em"     onclick="emailClient(${l.id})">✉ Email</button>
+            <button class="tbl-btn tbl-cal"    onclick="openGCal(${l.id})">📅 Calendar</button>
+            <button class="tbl-btn tbl-appt"   onclick="openAppt(${l.id})">🗓 Appt</button>
+            <button class="tbl-btn tbl-status" onclick="openStatus(${l.id})">⚡ Status</button>
+            <button class="tbl-btn tbl-rem"    onclick="openReminder(${l.id},'${esc(l.name)}','${l.date}')">${hasRem?'🔔':'⏰'} Remind</button>
+          </div>
+        </td>
+        <td style="font-size:.71rem;color:var(--tx2)">${esc(l.timestamp)}</td>
+        <td><button class="del-btn" onclick="deleteLead(${l.id})" title="Delete">×</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Stats
+  const allLeads = getLeads();
+  const todayStr = new Date().toLocaleDateString('en-US',{dateStyle:'medium'});
+  const hot = allLeads.filter(l=>l.tier==='HOT').length;
+  const warm = allLeads.filter(l=>l.tier==='WARM').length;
+  const confirmed = allLeads.filter(l=>l.tier==='CONFIRMED'||l.tier==='WON').length;
+  const today = allLeads.filter(l=>l.timestamp.startsWith(todayStr)).length;
+  const avg = allLeads.length ? Math.round(allLeads.reduce((s,l)=>s+l.budget,0)/allLeads.length) : 0;
+  const total = allLeads.reduce((s,l)=>s+l.budget,0);
+  document.getElementById('s-total').textContent = allLeads.length;
+  document.getElementById('s-hot').textContent   = hot;
+  document.getElementById('s-warm').textContent  = warm;
+  document.getElementById('s-confirmed').textContent = confirmed;
+  document.getElementById('s-today').textContent = today;
+  document.getElementById('s-avg').textContent   = allLeads.length ? '₨'+avg.toLocaleString('en-PK') : '—';
+  document.getElementById('s-total-val').textContent = allLeads.length ? '₨'+total.toLocaleString('en-PK') : '—';
+  document.getElementById('s-rem').textContent   = getReminders().length;
+}
+
+// ─── SORT ───
+function sortTable(key) {
+  if (sortKey===key) sortDir*=-1; else { sortKey=key; sortDir=-1; }
+  document.querySelectorAll('thead th').forEach(th => { th.classList.remove('sort-asc','sort-desc'); });
+  renderLeads();
+}
+
+// ─── WA CLIENT ───
+function waClient(id) {
+  const l = getLeads().find(x=>x.id===id); if(!l) return;
+  const clean = l.phone.replace(/\D/g,'');
+  if (!clean) { showToast('⚠ No phone number available.'); return; }
+  const apptInfo = l.appointment ? `\n\n📅 Your consultation: *${l.appointment.date}* at *${l.appointment.time}* via ${l.appointment.type}` : '';
+  const msg = encodeURIComponent(
+    `Hello ${l.name}! 👋\n\nThis is ${BUSINESS_NAME}. Thank you for your inquiry about your *${l.type}* on *${l.date}*.\n\nWe'd love to discuss your event and craft a bespoke proposal for you. When would be a good time to talk?${apptInfo}\n\nBest regards,\n${BUSINESS_NAME} Team`
+  );
+  window.open(`https://wa.me/${clean}?text=${msg}`, '_blank');
+}
+
+// ─── EMAIL CLIENT ───
+function emailClient(id) {
+  const l = getLeads().find(x=>x.id===id); if(!l) return;
+  if (!l.email||l.email==='—') { showToast('⚠ No email address for this client.'); return; }
+  const subject = encodeURIComponent(`Your ${l.type} Inquiry [${l.ref||''}] — ${BUSINESS_NAME}`);
+  const body = encodeURIComponent(
+    `Dear ${l.name},\n\nThank you for reaching out to ${BUSINESS_NAME} regarding your ${l.type} on ${l.date}.\n\nWe would be delighted to create an exceptional culinary experience for your event. Could you please let us know your availability for a short consultation call?\n\nWarm regards,\n${BUSINESS_NAME}\n${ADMIN_EMAIL}`
+  );
+  window.location.href = `mailto:${l.email}?subject=${subject}&body=${body}`;
+}
+
+// ─── GOOGLE CALENDAR LINK ───
+function openGCal(id) {
+  const l = getLeads().find(x=>x.id===id); if(!l) return;
+  const title = encodeURIComponent(`${l.type} — ${l.name} (${BUSINESS_NAME} Consultation)`);
+  const details = encodeURIComponent(`Inquiry Ref: ${l.ref||''}\nClient: ${l.name}\nPhone: ${l.phone}\nEvent: ${l.type} on ${l.date}\nGuests: ${l.guests}\nBudget: ₨${Number(l.budget).toLocaleString()}`);
+  // Use event date or today+3 days for consultation
+  const d = new Date(); d.setDate(d.getDate()+3);
+  const start = d.toISOString().replace(/[-:]/g,'').slice(0,15)+'00Z';
+  const end = new Date(d.getTime()+3600000).toISOString().replace(/[-:]/g,'').slice(0,15)+'00Z';
+  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&dates=${start}/${end}`, '_blank');
+  showToast('✓ Google Calendar opened — save the event!');
+}
+
+// ─── APPOINTMENT ───
+function openAppt(id) {
+  currentApptLeadId = id;
+  const l = getLeads().find(x=>x.id===id); if(!l) return;
+  document.getElementById('appt-client-name').textContent = `Scheduling for: ${l.name} — ${l.type} on ${l.date}`;
+  document.getElementById('appt-date').min = new Date().toISOString().split('T')[0];
+  document.getElementById('appt-overlay').classList.add('open');
+}
+function closeAppt() { document.getElementById('appt-overlay').classList.remove('open'); }
+function confirmAppointment() {
+  const date = document.getElementById('appt-date').value;
+  const time = document.getElementById('appt-time').value;
+  const type = document.getElementById('appt-type').value;
+  const notes = document.getElementById('appt-notes').value.trim();
+  if (!date) { showToast('⚠ Please select an appointment date.'); return; }
+
+  const leads = getLeads();
+  const idx = leads.findIndex(x=>x.id===currentApptLeadId);
+  if (idx===-1) return;
+  leads[idx].appointment = { date, time, type, notes };
+  leads[idx].tier = 'CONFIRMED';
+  saveLeads(leads);
+
+  const l = leads[idx];
+  const clean = l.phone.replace(/\D/g,'');
+
+  // Send WhatsApp confirmation to client
+  if (clean) {
+    const gcalTitle = encodeURIComponent(`${BUSINESS_NAME} Consultation`);
+    const msg = encodeURIComponent(
+      `Dear ${l.name} 🎉\n\nYour consultation with *${BUSINESS_NAME}* has been confirmed!\n\n` +
+      `📅 Date: *${date}*\n⏰ Time: *${time}*\n📞 Via: *${type}*\n\n` +
+      `${notes ? '📝 Note: '+notes+'\n\n' : ''}` +
+      `Add to your Google Calendar:\nhttps://calendar.google.com/calendar/render?action=TEMPLATE&text=${gcalTitle}&dates=${date.replace(/-/g,'')}T090000/${date.replace(/-/g,'')}T100000\n\n` +
+      `We look forward to creating a magical event for you! ✨\n\n— ${BUSINESS_NAME} Team`
+    );
+    window.open(`https://wa.me/${clean}?text=${msg}`, '_blank');
+  }
+
+  // Send email confirmation
+  if (l.email) {
+    const subject = encodeURIComponent(`Appointment Confirmed — ${BUSINESS_NAME}`);
+    const body = encodeURIComponent(
+      `Dear ${l.name},\n\nYour consultation is confirmed!\n\nDate: ${date}\nTime: ${time}\nVia: ${type}\n${notes?'Note: '+notes+'\n':''}\nWe'll send you a reminder closer to the date.\n\nWarm regards,\n${BUSINESS_NAME}`
+    );
+    setTimeout(()=>{ window.location.href=`mailto:${l.email}?subject=${subject}&body=${body}`; }, 1500);
+  }
+
+  // Set automatic reminder
+  const remDate = new Date(date); remDate.setDate(remDate.getDate()-1);
+  const reminders = getReminders();
+  reminders.push({
+    id: Date.now(), leadId: l.id, name: l.name, eventDate: date,
+    remindOn: remDate.toISOString().split('T')[0],
+    note: `Call ${l.name} — ${type} consultation tomorrow at ${time}`, daysBeore: 1
+  });
+  saveReminders(reminders);
+
+  closeAppt();
+  renderLeads();
+  showToast(`✓ Appointment confirmed! WhatsApp sent to ${l.name}.`, 4000);
+}
+
+// ─── STATUS ───
+function openStatus(id) {
+  currentStatusLeadId = id;
+  const l = getLeads().find(x=>x.id===id); if(!l) return;
+  document.getElementById('status-select').value = l.tier;
+  document.getElementById('status-overlay').classList.add('open');
+}
+function closeStatus() { document.getElementById('status-overlay').classList.remove('open'); }
+function saveStatus() {
+  const newTier = document.getElementById('status-select').value;
+  const leads = getLeads();
+  const idx = leads.findIndex(x=>x.id===currentStatusLeadId);
+  if (idx===-1) return;
+  leads[idx].tier = newTier;
+  saveLeads(leads);
+  closeStatus(); renderLeads();
+  showToast(`✓ Status updated to ${newTier}`);
+}
+
+// ─── REMINDER ───
+function openReminder(id, name, date) {
+  currentRemLeadId = id;
+  document.getElementById('rem-name').value = name;
+  document.getElementById('rem-date').value = date;
+  document.getElementById('rem-note').value = '';
+  document.getElementById('rem-overlay').classList.add('open');
+}
+function closeReminder() { document.getElementById('rem-overlay').classList.remove('open'); }
+function saveReminder() {
+  const days = parseInt(document.getElementById('rem-days').value);
+  const date = document.getElementById('rem-date').value;
+  const note = document.getElementById('rem-note').value.trim()||'Follow up with client';
+  const name = document.getElementById('rem-name').value;
+  if (!date) { showToast('No event date available.'); return; }
+  const evDate = new Date(date); evDate.setDate(evDate.getDate()-days);
+  const remDate = evDate.toLocaleDateString('en-US',{dateStyle:'long'});
+  const reminders = getReminders();
+  reminders.push({ id:Date.now(), leadId:currentRemLeadId, name, eventDate:date, remindOn:evDate.toISOString().split('T')[0], note, daysBeore:days });
+  saveReminders(reminders);
+  closeReminder(); renderLeads(); renderReminders();
+  showToast(`✓ Reminder set for ${remDate}`);
+}
+
+// ─── RENDER REMINDERS ───
+function renderReminders() {
+  const reminders = getReminders();
+  const list = document.getElementById('rem-list');
+  const empty = document.getElementById('rem-empty');
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('rem-count-lbl').textContent = reminders.length + ' reminder' + (reminders.length===1?'':'s');
+  if (!reminders.length) { list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  const sorted = reminders.slice().sort((a,b)=>a.remindOn.localeCompare(b.remindOn));
+  list.innerHTML = sorted.map(r => {
+    const overdue = r.remindOn < today;
+    const soon = !overdue && r.remindOn <= new Date(Date.now()+7*86400000).toISOString().split('T')[0];
+    const cls = overdue?'overdue':soon?'soon':'ok';
+    const badge = overdue?'badge-overdue':soon?'badge-soon':'badge-ok';
+    const label = overdue?'Overdue':soon?'This week':'Upcoming';
+    return `<div class="rem-item ${cls}">
+      <div class="rem-info">
+        <h5>${esc(r.name)}</h5>
+        <p>📝 ${esc(r.note)}</p>
+        <p>Remind: ${r.remindOn} &nbsp;·&nbsp; Event: ${r.eventDate}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="rem-badge ${badge}">${label}</span>
+        <button class="del-btn" onclick="deleteReminder(${r.id})" title="Delete reminder">×</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function deleteReminder(id) {
+  saveReminders(getReminders().filter(r=>r.id!==id));
+  renderReminders(); renderLeads();
+  showToast('Reminder deleted.');
+}
+
+// ─── ANALYTICS ───
+function renderAnalytics() {
+  const leads = getLeads();
+  if (!leads.length) return;
+
+  function makeBarChart(elId, data, total) {
+    const el = document.getElementById(elId); if(!el) return;
+    el.innerHTML = Object.entries(data).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([k,v])=>{
+      const pct = total ? Math.round(v/total*100) : 0;
+      return `<div class="bar-row">
+        <div class="bar-label" title="${esc(k)}">${esc(k.length>14?k.slice(0,12)+'…':k)}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-val">${v}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Type
+  const byType = {}; leads.forEach(l=>{ byType[l.type]=(byType[l.type]||0)+1; });
+  makeBarChart('chart-type', byType, leads.length);
+
+  // City
+  const byCity = {}; leads.forEach(l=>{ if(l.city) byCity[l.city]=(byCity[l.city]||0)+1; });
+  makeBarChart('chart-city', byCity, leads.length);
+
+  // Status
+  const byTier = {HOT:0,WARM:0,COLD:0,CONFIRMED:0,WON:0,LOST:0};
+  leads.forEach(l=>{ if(byTier[l.tier]!==undefined) byTier[l.tier]++; });
+  const colors = {HOT:'var(--hot)',WARM:'var(--warm-c)',COLD:'var(--cold)',CONFIRMED:'var(--grn)',WON:'#6b21a8',LOST:'#777'};
+  document.getElementById('chart-status').innerHTML = Object.entries(byTier).filter(([,v])=>v>0).map(([k,v])=>`
+    <div class="bar-row">
+      <div class="bar-label">${k}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/leads.length*100)}%;background:${colors[k]}"></div></div>
+      <div class="bar-val">${v}</div>
+    </div>`).join('');
+
+  // Budget ranges
+  const bRanges = {'<50K':0,'50–150K':0,'150–500K':0,'500K–1M':0,'1M+':0};
+  leads.forEach(l=>{
+    if(l.budget<50000) bRanges['<50K']++;
+    else if(l.budget<150000) bRanges['50–150K']++;
+    else if(l.budget<500000) bRanges['150–500K']++;
+    else if(l.budget<1000000) bRanges['500K–1M']++;
+    else bRanges['1M+']++;
+  });
+  makeBarChart('chart-budget', bRanges, leads.length);
+
+  // Source
+  const bySource = {}; leads.forEach(l=>{ const s=l.source||'Unknown'; bySource[s]=(bySource[s]||0)+1; });
+  makeBarChart('chart-source', bySource, leads.length);
+
+  // Services
+  const bySvc = {};
+  leads.forEach(l=>(l.services||[]).forEach(s=>{ bySvc[s]=(bySvc[s]||0)+1; }));
+  makeBarChart('chart-services', bySvc, leads.length);
+}
+
+// ─── DELETE ───
+function deleteLead(id) {
+  if (!confirm('Delete this lead? This cannot be undone.')) return;
+  saveLeads(getLeads().filter(l=>l.id!==id));
+  saveReminders(getReminders().filter(r=>r.leadId!==id));
+  renderLeads(); renderReminders();
+  showToast('Lead deleted.');
+}
+function clearAllData() {
+  if (!confirm('⚠ Delete ALL leads and reminders? This cannot be undone!')) return;
+  localStorage.removeItem(STORE_KEY); localStorage.removeItem(REM_KEY);
+  renderLeads(); renderReminders();
+  showToast('All data cleared.');
+}
+
+// ─── EXPORT ───
+function exportCSV() {
+  const leads = getLeads();
+  if (!leads.length) { showToast('No leads to export yet.'); return; }
+  const h = ['#','Ref','Name','Phone','Email','City','Event Type','Event Date','Guests','Venue','Budget (PKR)','Services','Notes','Pref Time','Source','Tier','Appointment','Received'];
+  const rows = leads.map((l,i)=>[i+1,l.ref||'',l.name,l.phone,l.email||'',l.city||'',l.type,l.date,l.guests,l.venue||'','₨'+l.budget,(l.services||[]).join(' | '),l.notes||'',l.pTime||'',l.source||'',l.tier,l.appointment?`${l.appointment.date} ${l.appointment.time}`:'',l.timestamp]);
+  const csv = [h,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download=`zjArtsy_Leads_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+  showToast('✓ CSV exported successfully.');
+}
+function exportJSON() {
+  const leads = getLeads();
+  if (!leads.length) { showToast('No leads to export yet.'); return; }
+  const a = document.createElement('a'); a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(leads,null,2));
+  a.download=`zjArtsy_Leads_${new Date().toISOString().slice(0,10)}.json`; a.click();
+  showToast('✓ JSON exported successfully.');
+}
+
+// ─── SHARE ───
+function copyPortalLink() {
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    document.getElementById('copy-success').style.display='block';
+    showToast('✓ Portal link copied!');
+    setTimeout(()=>document.getElementById('copy-success').style.display='none',3000);
+  }).catch(()=>prompt('Copy this link:',window.location.href));
+}
+function shareViaWhatsApp() {
+  const msg = encodeURIComponent(`Hello! 👋\n\nWe'd love to cater your next event! Please fill out our quick inquiry form:\n\n${window.location.href}\n\n— ${BUSINESS_NAME}`);
+  window.open(`https://wa.me/?text=${msg}`,'_blank');
+}
+function shareViaEmail() {
+  const subject = encodeURIComponent(`Event Inquiry — ${BUSINESS_NAME}`);
+  const body = encodeURIComponent(`Hello,\n\nPlease fill out our event inquiry form using the link below:\n\n${window.location.href}\n\nWe'll respond within 24 hours.\n\n— ${BUSINESS_NAME}`);
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+}
+
+// ─── ESCAPE ───
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ─── INIT ───
+document.getElementById('f-date').min = new Date().toISOString().split('T')[0];
+
+// Check reminders on load
+(function checkDueReminders(){
+  const reminders = getReminders();
+  const today = new Date().toISOString().split('T')[0];
+  const due = reminders.filter(r=>r.remindOn<=today);
+  if (due.length) {
+    setTimeout(()=>showToast(`⏰ ${due.length} reminder${due.length>1?'s':''} due today! Check Reminders tab.`, 5000), 500);
+  }
+})();
+</script>
+</body>
+</html>
